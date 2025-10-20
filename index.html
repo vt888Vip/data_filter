@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Filter Tool - Công cụ lọc dữ liệu thông minh</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" href="assets/images/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>🔧 Data Filter Tool</h1>
+                    <p>Công cụ lọc dữ liệu thông minh</p>
+                </div>
+                <nav class="nav-menu">
+                    <button class="nav-btn active" data-tab="filter">Lọc Dữ Liệu</button>
+                    <button class="nav-btn" data-tab="about">Giới Thiệu</button>
+                    <button class="nav-btn" data-tab="help">Hướng Dẫn</button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="app-main">
+            <!-- Filter Tab -->
+            <div class="tab-content active" id="filter-tab">
+                <div class="filter-container">
+                    <div class="input-section">
+                        <div class="section-header">
+                            <h2>📥 Dữ liệu đầu vào</h2>
+                            <div class="input-actions">
+                                <button class="btn btn-secondary" onclick="loadSampleData()">📋 Dữ liệu mẫu</button>
+                                <button class="btn btn-secondary" onclick="document.getElementById('fileInput').click()">📁 Load File</button>
+                                <input type="file" id="fileInput" accept=".txt,.json,.csv" onchange="loadFile()" style="display: none;">
+                            </div>
+                        </div>
+                        
+                        <!-- Format Selection -->
+                        <div class="format-selection">
+                            <h3>🎯 Chọn định dạng dữ liệu:</h3>
+                            <div class="format-options">
+                                <label class="format-option">
+                                    <input type="radio" name="dataFormat" value="standard" checked>
+                                    <span class="format-label">
+                                        <strong>Định dạng chuẩn</strong><br>
+                                        <small>base|prices|cc|month|year|cvv|name|...</small>
+                                    </span>
+                                </label>
+                                <label class="format-option">
+                                    <input type="radio" name="dataFormat" value="direct">
+                                    <span class="format-label">
+                                        <strong>Định dạng trực tiếp</strong><br>
+                                        <small>cc|month|year|cvv|name|addr|city|state|zip|country|...</small>
+                                    </span>
+                                </label>
+                                <label class="format-option">
+                                    <input type="radio" name="dataFormat" value="custom">
+                                    <span class="format-label">
+                                        <strong>Tùy chỉnh</strong><br>
+                                        <small>Chọn vị trí card, month, year, cvv</small>
+                                    </span>
+                                </label>
+                            </div>
+                            
+                            <!-- Year Format Conversion -->
+                            <div class="year-conversion">
+                                <h4>🔄 Chuyển đổi định dạng năm:</h4>
+                                <div class="conversion-options">
+                                    <label class="conversion-option">
+                                        <input type="radio" name="yearFormat" value="auto" checked>
+                                        <span class="conversion-label">
+                                            <strong>Tự động</strong><br>
+                                            <small>Giữ nguyên định dạng năm</small>
+                                        </span>
+                                    </label>
+                                    <label class="conversion-option">
+                                        <input type="radio" name="yearFormat" value="4to2">
+                                        <span class="conversion-label">
+                                            <strong>4 chữ số → 2 chữ số</strong><br>
+                                            <small>2029 → 29</small>
+                                        </span>
+                                    </label>
+                                    <label class="conversion-option">
+                                        <input type="radio" name="yearFormat" value="2to4">
+                                        <span class="conversion-label">
+                                            <strong>2 chữ số → 4 chữ số</strong><br>
+                                            <small>29 → 2029</small>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <!-- Custom format settings -->
+                            <div id="customFormatSettings" style="display: none;">
+                                <h4>⚙️ Cài đặt tùy chỉnh:</h4>
+                                <div class="custom-settings">
+                                    <label>Vị trí Card Number: <input type="number" id="cardPosition" value="0" min="0"></label>
+                                    <label>Vị trí Month: <input type="number" id="monthPosition" value="1" min="0"></label>
+                                    <label>Vị trí Year: <input type="number" id="yearPosition" value="2" min="0"></label>
+                                    <label>Vị trí CVV: <input type="number" id="cvvPosition" value="3" min="0"></label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <textarea id="inputData" placeholder="Dán dữ liệu của bạn vào đây...&#10;&#10;Ví dụ định dạng chuẩn:&#10;2025_10_12_13_US_VR20_NON REF_$0.2|0.2|5424181517611823|04|27|571|Maryann Brito|279 Momar Drive|Ramsey|NJ|07446|US|2017889275|mbrito279@optonline.net|null|null&#10;&#10;Ví dụ định dạng trực tiếp:&#10;5284320242425583|07|27|926|Jasmine Ervins|602 Pine Glen Dr|Albany|GA|31705|US|-|princessjje@hotmail.com|null|null"></textarea>
+                    </div>
+
+                    <div class="action-section">
+                        <button class="btn btn-primary" onclick="filterData()">
+                            <span class="btn-icon">🚀</span>
+                            Lọc Dữ Liệu
+                        </button>
+                        <button class="btn btn-danger" onclick="clearAll()">
+                            <span class="btn-icon">🗑️</span>
+                            Xóa Tất Cả
+                        </button>
+                    </div>
+
+                    <div class="progress-section" id="progressSection" style="display: none;">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <div class="progress-text" id="progressText">Đang xử lý...</div>
+                    </div>
+
+                    <div class="output-section">
+                        <div class="section-header">
+                            <h2>📤 Kết quả đã lọc</h2>
+                            <div class="output-actions">
+                                <button class="btn btn-success" onclick="downloadResult()" id="downloadBtn" style="display: none;">💾 Tải xuống</button>
+                                <button class="btn btn-info" onclick="copyResult()" id="copyBtn" style="display: none;">📋 Copy</button>
+                            </div>
+                        </div>
+                        <textarea id="outputData" readonly placeholder="Kết quả sẽ hiển thị ở đây..."></textarea>
+                    </div>
+
+                    <div class="stats-section" id="statsSection" style="display: none;">
+                        <h3>📊 Thống kê xử lý</h3>
+                        <div class="stats-grid" id="statsContent"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- About Tab -->
+            <div class="tab-content" id="about-tab">
+                <div class="about-container">
+                    <h2>🔧 Giới thiệu Data Filter Tool</h2>
+                    <div class="about-content">
+                        <div class="feature-card">
+                            <h3>🎯 Mục đích</h3>
+                            <p>Tool được thiết kế để lọc và chuyển đổi dữ liệu từ format phức tạp sang format chuẩn <code>card_number|month|year|cvv</code>.</p>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <h3>✨ Tính năng</h3>
+                            <ul>
+                                <li>🔄 Tự động nhận diện nhiều loại dữ liệu</li>
+                                <li>✅ Validation thông minh</li>
+                                <li>📊 Thống kê chi tiết</li>
+                                <li>💾 Xuất file kết quả</li>
+                                <li>📱 Responsive design</li>
+                            </ul>
+                        </div>
+
+                        <div class="feature-card">
+                            <h3>🛠️ Công nghệ</h3>
+                            <p>Được xây dựng bằng HTML5, CSS3, JavaScript ES6+ với giao diện hiện đại và hiệu suất cao.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Help Tab -->
+            <div class="tab-content" id="help-tab">
+                <div class="help-container">
+                    <h2>📚 Hướng dẫn sử dụng</h2>
+                    
+                    <div class="help-section">
+                        <h3>1. 📥 Nhập dữ liệu</h3>
+                        <p>Có thể nhập dữ liệu theo 2 cách:</p>
+                        <ul>
+                            <li><strong>Dán trực tiếp:</strong> Copy và paste dữ liệu vào ô input</li>
+                            <li><strong>Load file:</strong> Chọn file .txt, .json, .csv từ máy tính</li>
+                        </ul>
+                    </div>
+
+                    <div class="help-section">
+                        <h3>2. 🔍 Định dạng dữ liệu</h3>
+                        <div class="format-examples">
+                            <div class="format-item">
+                                <h4>Dữ liệu đầy đủ:</h4>
+                                <code>2025_10_12_13_US_VR20_NON REF_$0.2|0.2|5424181517611823|04|27|571|Maryann Brito|279 Momar Drive|Ramsey|NJ|07446|US|2017889275|mbrito279@optonline.net|null|null</code>
+                            </div>
+                            <div class="format-item">
+                                <h4>Dữ liệu đã lọc:</h4>
+                                <code>5424181517611823|04|27|571</code>
+                            </div>
+                            <div class="format-item">
+                                <h4>Kết quả mong muốn:</h4>
+                                <code>5424181517611823|04|27|571</code>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="help-section">
+                        <h3>3. 🚀 Xử lý dữ liệu</h3>
+                        <ol>
+                            <li>Nhập hoặc load dữ liệu</li>
+                            <li>Nhấn nút "🚀 Lọc Dữ Liệu"</li>
+                            <li>Chờ quá trình xử lý hoàn tất</li>
+                            <li>Xem kết quả và thống kê</li>
+                            <li>Tải xuống hoặc copy kết quả</li>
+                        </ol>
+                    </div>
+
+                    <div class="help-section">
+                        <h3>4. 📊 Hiểu thống kê</h3>
+                        <ul>
+                            <li><strong>✅ Đã xử lý:</strong> Số dòng dữ liệu hợp lệ được lọc</li>
+                            <li><strong>⏭️ Bỏ qua:</strong> Số dòng không hợp lệ hoặc header</li>
+                            <li><strong>❌ Lỗi:</strong> Số dòng gặp lỗi trong quá trình xử lý</li>
+                            <li><strong>📊 Tổng:</strong> Tổng số dòng dữ liệu đầu vào</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>&copy; 2025 Data Filter Tool. Được phát triển với ❤️</p>
+        </footer>
+    </div>
+
+    <script src="assets/js/app.js"></script>
+</body>
+</html>

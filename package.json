@@ -1,0 +1,44 @@
+{
+  "name": "data-filter-tool",
+  "version": "1.0.0",
+  "description": "Công cụ lọc dữ liệu thông minh - Smart data filtering tool",
+  "main": "index.html",
+  "scripts": {
+    "start": "start index.html",
+    "dev": "python -m http.server 8000",
+    "serve": "npx http-server -p 8000 -o",
+    "build": "echo 'No build process needed for static files'",
+    "test": "echo 'No tests specified'"
+  },
+  "keywords": [
+    "data-filter",
+    "javascript",
+    "html5",
+    "css3",
+    "tool",
+    "utility",
+    "data-processing",
+    "vietnam"
+  ],
+  "author": "Data Filter Tool Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/data-filter-tool.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/data-filter-tool/issues"
+  },
+  "homepage": "https://github.com/your-username/data-filter-tool#readme",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ]
+}
