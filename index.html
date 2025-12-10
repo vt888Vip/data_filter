@@ -104,6 +104,27 @@
                                     <label>Vị trí CVV: <input type="number" id="cvvPosition" value="3" min="0"></label>
                                 </div>
                             </div>
+                            
+                            <!-- Output Mode Selection -->
+                            <div class="output-mode">
+                                <h4>📤 Chế độ xuất kết quả:</h4>
+                                <div class="output-options">
+                                    <label class="output-option">
+                                        <input type="radio" name="outputMode" value="full" checked>
+                                        <span class="output-label">
+                                            <strong>Đầy đủ</strong><br>
+                                            <small>card|month|year|cvv</small>
+                                        </span>
+                                    </label>
+                                    <label class="output-option">
+                                        <input type="radio" name="outputMode" value="card-only">
+                                        <span class="output-label">
+                                            <strong>Chỉ số thẻ</strong><br>
+                                            <small>card</small>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
                         </div>
                         
                         <textarea id="inputData" placeholder="Dán dữ liệu của bạn vào đây...&#10;&#10;Ví dụ định dạng chuẩn:&#10;2025_10_12_13_US_VR20_NON REF_$0.2|0.2|5424181517611823|04|27|571|Maryann Brito|279 Momar Drive|Ramsey|NJ|07446|US|2017889275|mbrito279@optonline.net|null|null&#10;&#10;Ví dụ định dạng trực tiếp:&#10;5284320242425583|07|27|926|Jasmine Ervins|602 Pine Glen Dr|Albany|GA|31705|US|-|princessjje@hotmail.com|null|null"></textarea>

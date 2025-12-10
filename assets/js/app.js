@@ -49,6 +49,13 @@ class DataFilterApp {
             });
         });
 
+        // Output mode selection
+        document.querySelectorAll('input[name="outputMode"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                this.handleOutputModeChange(e.target.value);
+            });
+        });
+
         // Keyboard shortcuts
         document.addEventListener('keydown', (e) => {
             if (e.ctrlKey && e.key === 'Enter') {
@@ -102,6 +109,21 @@ class DataFilterApp {
     getSelectedYearFormat() {
         const selectedYearFormat = document.querySelector('input[name="yearFormat"]:checked');
         return selectedYearFormat ? selectedYearFormat.value : 'auto';
+    }
+
+    /**
+     * Xử lý thay đổi output mode
+     */
+    handleOutputModeChange(outputMode) {
+        console.log('Output mode changed to:', outputMode);
+    }
+
+    /**
+     * Lấy output mode được chọn
+     */
+    getSelectedOutputMode() {
+        const selectedOutputMode = document.querySelector('input[name="outputMode"]:checked');
+        return selectedOutputMode ? selectedOutputMode.value : 'full';
     }
 
     /**
@@ -326,13 +348,37 @@ class DataFilterApp {
     }
 
     /**
+     * Format output dựa trên output mode
+     */
+    formatOutput(cardNumber, month, year, cvv) {
+        const outputMode = this.getSelectedOutputMode();
+        
+        if (outputMode === 'card-only') {
+            return cardNumber;
+        }
+        
+        // Chế độ đầy đủ
+        const yearFormat = this.getSelectedYearFormat();
+        const convertedYear = this.convertYear(year, yearFormat);
+        return `${cardNumber}${this.delimiter}${month}${this.delimiter}${convertedYear}${this.delimiter}${cvv}`;
+    }
+
+    /**
      * Xử lý định dạng chuẩn (base|prices|cc|month|year|cvv|...)
      */
     processStandardFormat(parts, lineNumber) {
+        const outputMode = this.getSelectedOutputMode();
+        
         // Kiểm tra dữ liệu đã lọc sẵn (4 phần tử)
         if (parts.length === 4) {
             const cardNumber = parts[0];
             if (this.isValidCardNumber(cardNumber)) {
+                if (outputMode === 'card-only') {
+                    return {
+                        success: true,
+                        data: cardNumber
+                    };
+                }
                 return {
                     success: true,
                     data: parts.join(this.delimiter)
@@ -366,13 +412,9 @@ class DataFilterApp {
                 };
             }
             
-            // Chuyển đổi năm theo format được chọn
-            const yearFormat = this.getSelectedYearFormat();
-            const convertedYear = this.convertYear(year, yearFormat);
-            
             return {
                 success: true,
-                data: `${cardNumber}${this.delimiter}${month}${this.delimiter}${convertedYear}${this.delimiter}${cvv}`
+                data: this.formatOutput(cardNumber, month, year, cvv)
             };
         }
         
@@ -412,13 +454,9 @@ class DataFilterApp {
             };
         }
         
-        // Chuyển đổi năm theo format được chọn
-        const yearFormat = this.getSelectedYearFormat();
-        const convertedYear = this.convertYear(year, yearFormat);
-        
         return {
             success: true,
-            data: `${cardNumber}${this.delimiter}${month}${this.delimiter}${convertedYear}${this.delimiter}${cvv}`
+            data: this.formatOutput(cardNumber, month, year, cvv)
         };
     }
 
@@ -457,13 +495,9 @@ class DataFilterApp {
             };
         }
         
-        // Chuyển đổi năm theo format được chọn
-        const yearFormat = this.getSelectedYearFormat();
-        const convertedYear = this.convertYear(year, yearFormat);
-        
         return {
             success: true,
-            data: `${cardNumber}${this.delimiter}${month}${this.delimiter}${convertedYear}${this.delimiter}${cvv}`
+            data: this.formatOutput(cardNumber, month, year, cvv)
         };
     }
 
